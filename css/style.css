@@ -1,0 +1,30 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+body{
+    font-family:Arial, sans-serif;
+    background-color: #fff9ed;
+    color:#292929;
+    padding:30px;
+}
+header{
+ margin-bottom:40px;
+}
+header h1{
+    font-size:32px;
+    font-weight:800;
+}
+header h1 span{
+    color: #ff795e;
+}
+header p{
+    margin-top:8px;
+    color:#777;
+}
+main{
+    padding:30px;
+    background:#ffffff;
+    border-radius:16px;
+}
