@@ -1,15 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pennywise</title>
-    <link rel-="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <div>c</div>
 
+<body>
+
+    <div class="app-container">
+        <aside class="sidebar">
+
+            <h1>pennywise<span>.</span></h1>
+
+            <p>MENU</p>
+
+            <nav>
+                <a href="#" class="active">🏠 Dashboard</a>
+                <a href="#">💸 Transactions</a>
+                <a href="#">🎯 Budgets</a>
+                <a href="#">📊 Analytics</a>
+            </nav>
+
+        </aside>
+
+        <main class="main-content">
+
+            <h2>Hey, welcome back! 👋</h2>
+            <div class="balance-card">
+                <p>Your Total Balance</p>
+                <h3>₹24,500</h3>
+                <span>↑ Looking good! Keep it up.</span>
+            </div>
+            <div class="summary-cards">
+                <div class="income-card">
+                    <h3>Total Income</h3>
+                    <h2>₹35,000</h2>
+                    <p>↑ Money coming in</p>
+                </div>
+                <div class="expense-card">
+                    <h3>Total Expenses</h3>
+                    <h2>₹10,500</h2>
+                    <p>↓ Money going out</p>
+                </div>
+            </div>
+
+            <div class="add-transaction">
+                <h2>Add New Transaction</h2>
+                <form id="transaction-form">
+
+                    <input type="text" id="description" placeholder="Transaction name" required>
+                    <input type="number" id="amount" placeholder="Amount (₹)" required>
+                    <select id="type">
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                    <button type="submit">Add Transaction</button>
+                </form>
+            </div>
+
+            <div class="transactions-section">
+                <h2>Recent Transactions</h2>
+                <div class="transaction">
+                    <div>
+                        <h3>Food & Dining 🎁</h3>
+                        <p>Today, 12:30 PM</p>
+                    </div>
+                    <span class="expense-amount">-₹450</span>
+                </div>
+                <div class="transaction">
+                    <div>
+                        <h3>Freelance Payment 💻</h3>
+                        <p>Yesterday, 4:00 PM</p>
+                    </div>
+                    <span class="income-amount">+₹2,500</span>
+                </div>
+            </div>
+
+        </main>
+
+    </div>
 
     <script src="js/script.js"></script>
 </body>
+
 </html>
