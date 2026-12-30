@@ -391,3 +391,9 @@ border-radius:16px;
     color:#e76f51;
     font-weight:700;
 }
+.budget-alert {
+    color: #e76f51;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 10px;
+}

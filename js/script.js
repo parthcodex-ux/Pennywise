@@ -30,6 +30,7 @@ function updateDashboard() {
 
     renderCategorySummary();
     renderMonthlyExpenses();
+    renderBudgets();
 }
 function renderCategorySummary() {
     const categoryTotals = {};
@@ -110,9 +111,25 @@ function renderBudgets(){
 
     return total;
 }, 0);
+
+    const remaining=budgets[category]-spent;
+    const percentage= (spent/budgets[category]) *100;
+    let alertMessage = "";
+
+if (percentage >= 100) {
+    alertMessage = "⚠️ Budget exceeded!";
+} else if (percentage >= 80) {
+    alertMessage = "⚠️ You're close to your budget limit!";
+}
             budgetItem.innerHTML=`
             <h3>${category}</h3>
             <p>Monthly Budget: ₹${budgets[category]}</p>
+            <p>Spent: ₹${spent}</p>
+            <p>Remaining: ₹${remaining}</p>
+            <p class="budget-alert">${alertMessage}</p>
+            <div class="progress-track">
+            <div class="progress-fill" style="width: ${Math.min(percentage, 100)}%"></div>
+            </div>
         `;
         budgetList.appendChild(budgetItem);
     }
