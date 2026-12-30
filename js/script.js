@@ -42,18 +42,35 @@ function renderCategorySummary() {
 
     categorySummary.innerHTML = "";
 
-        for (let category in categoryTotals) {
+        
+const totalCategoryExpenses = Object.values(categoryTotals)
+    .reduce((total, amount) => total + amount, 0);
 
-            const categoryItem = document.createElement("div");
+for (let category in categoryTotals) {
 
-            categoryItem.innerHTML = `
+    const categoryItem = document.createElement("div");
+    categoryItem.classList.add("category-item");
+
+    const amount = categoryTotals[category];
+
+    const percentage = totalCategoryExpenses > 0
+        ? (amount / totalCategoryExpenses) * 100
+        : 0;
+
+    categoryItem.innerHTML = `
+        <div class="category-info">
             <h3>${category}</h3>
-            <p>₹${categoryTotals[category]}</p>
-        `;
+            <p>₹${amount}</p>
+        </div>
 
-            categorySummary.appendChild(categoryItem);
+        <div class="progress-track">
+            <div class="progress-fill" style="width: ${percentage}%"></div>
+        </div>
+    `;
 
-        }
+    categorySummary.appendChild(categoryItem);
+}
+
     }
 
     function displayTransaction(item) {
