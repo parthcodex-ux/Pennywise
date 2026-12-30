@@ -318,3 +318,76 @@ body {
     border-radius: 20px;
     transition: width 0.4s ease;
 }
+.monthly-card{
+    background-color:white;
+    padding:25px;
+    border-radius:16px;
+    margin-top:25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.monthly-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0,06);
+}
+.monthly-card h3{
+    font-size:28px;
+    margin-bottom:12px;
+}
+.monthly-card h2{
+    font-size:28px;
+    color:#e76f51;
+    margin-bottom:8px;
+}
+.monthly-card p{
+    font-size:14px;
+    color:#777;
+}
+.budget-section{
+background-color: white;
+padding:25px;
+margin-top:25px;
+border-radius:16px;
+}
+.budget-section h2{
+    font-size:20px;
+    margin-bottom:8px;
+}
+.budget-section > p{
+    color:#777;
+    font-size:14px;
+    margin-bottom:20px;
+}
+#budget-form{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+#budget-form select, #budget-foorm input{
+    padding:12px;
+    border: 1pox solid #ddd;
+    border-radius:8px;
+    font-size:14px;
+}
+#budget-form button{
+    padding: 12px 28px;
+    background-color:#ff795e;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+.budget-item{
+    padding:15px;
+    background-color:#fff9ed;
+    border-radius:10px;
+    margin-bottom:6px;
+}
+.budget-item h3{
+    font-size:16px;
+    margin-bottom:6px;
+}
+.budget-item p{
+    color:#e76f51;
+    font-weight:700;
+}

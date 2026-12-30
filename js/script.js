@@ -8,13 +8,16 @@ const balanceElement = document.getElementById("total-balance");
 const incomeElement = document.getElementById("total-income");
 const expenseElement = document.getElementById("total-expenses");
 const categorySummary = document.getElementById("category-summary");
+const monthlyExpensesElement=document.getElementById("monthly-expenses");
+const budgetForm= document.getElementById("budget-form");
+const budgetList=document.getElementById("budget-list");
 
 let totalIncome = Number(localStorage.getItem("totalIncome")) || 35000;
 let totalExpenses = Number(localStorage.getItem("totalExpenses")) || 10500;
 let totalBalance = totalIncome - totalExpenses;
 
 let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
-
+let budgets= JSON.parse(localStorage.getItem("budgets")) || {};
 function updateDashboard() {
     totalBalance = totalIncome - totalExpenses;
 
@@ -26,6 +29,7 @@ function updateDashboard() {
     localStorage.setItem("totalExpenses", totalExpenses);
 
     renderCategorySummary();
+    renderMonthlyExpenses();
 }
 function renderCategorySummary() {
     const categoryTotals = {};
@@ -72,6 +76,47 @@ for (let category in categoryTotals) {
 }
 
     }
+    function renderMonthlyExpenses(){
+        const now=new Date();
+const monthlyTotal=transactions.reduce((total,item)=>{
+    if(item.type === "expense" && item.createdAt){
+        const transactionDate= new Date(item.createdAt);
+        if(
+            transactionDate.getMonth()=== now.getMonth() &&
+            transactionDate.getFullYear()=== now.getFullYear()
+        ){
+            return total+item.amount;
+        }
+    }
+    return total;  
+}, 0);
+monthlyExpensesElement.textContent =`₹${monthlyTotal}`;
+}
+function renderBudgets(){
+    budgetList.innerHTML ="";
+    for(let category in budgets){
+        const budgetItem= document.createElement("div");
+            budgetItem.classList.add("budget-item");
+            const spent = transactions.reduce((total, item) => {
+    if (
+        item.type === "expense" &&
+        item.category === category &&
+        item.createdAt &&
+        new Date(item.createdAt).getMonth() === new Date().getMonth() &&
+        new Date(item.createdAt).getFullYear() === new Date().getFullYear()
+    ) {
+        return total + item.amount;
+    }
+
+    return total;
+}, 0);
+            budgetItem.innerHTML=`
+            <h3>${category}</h3>
+            <p>Monthly Budget: ₹${budgets[category]}</p>
+        `;
+        budgetList.appendChild(budgetItem);
+    }
+}
 
     function displayTransaction(item) {
         const transaction = document.createElement("div");
@@ -118,6 +163,7 @@ for (let category in categoryTotals) {
     updateDashboard();
 
     transactions.forEach(displayTransaction);
+    renderBudgets();
 
     form.addEventListener("submit", function (event) {
         event.preventDefault();
@@ -132,7 +178,8 @@ for (let category in categoryTotals) {
             amount: amount,
             type: type,
             category: category,
-            date: new Date().toLocaleString()
+            date: new Date().toLocaleString(),
+            createdAt: new Date().toISOString()
         };
 
         transactions.push(newTransaction);
@@ -151,3 +198,17 @@ for (let category in categoryTotals) {
 
         form.reset();
     });
+    budgetForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const category = document.getElementById("budget-category").value;
+    const amount = Number(document.getElementById("budget-amount").value);
+
+    budgets[category] = amount;
+
+    localStorage.setItem("budgets", JSON.stringify(budgets));
+
+    renderBudgets();
+
+    budgetForm.reset();
+});
